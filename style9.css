@@ -1,0 +1,101 @@
+header h1{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;color: cornsilk;
+    text-align: center;
+    color: white;
+    padding: 10px 20px;
+    display: inline-block;
+}
+.stage{
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url("bg\ wallpaper.jpg"); /* ضع هنا اسم ملف الخلفية */
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+}
+body, html {
+  height: 100%;
+  font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: #0b0b12;
+}
+game-card img,
+.game-card *,
+.card-row * {
+    position: static !important;
+}
+
+/* ضمان أن كل عنصر يأخذ مكانه الطبيعي */
+.game-card {
+    display: inline-block !important;
+    text-align: center !important;
+     color: white;
+     width: var(--card-w);
+  height: var(--card-h);
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.12));
+  box-shadow:
+    0 18px 40px rgba(2,6,23,0.70),   /* ظل كبير */
+    0 6px 18px rgba(0,0,0,0.45);     /* ظل داخلي */
+  transition: transform 300ms cubic-bezier(.2,.9,.3,1), box-shadow 300ms;
+  transform-origin: center bottom;
+  border: 1px solid rgba(255,255,255,0.04);
+  align-items: center;
+  justify-content: center;
+}
+
+/* تنسيق الصورة */
+.game-card img {
+    width: 250px !important;
+    height: auto !important;
+    border-radius: 15px !important;
+    display: block !important;
+    margin: 0 auto !important;
+     transition: transform 350ms ease;
+}
+.game-card:hover{
+  transform: translateY(-14px) scale(1.04);
+  box-shadow:
+    0 30px 60px rgba(2,6,23,0.80),
+    0 10px 30px rgba(0,0,0,0.55);
+  z-index: 3;
+}
+.game-card:hover img{
+  transform: scale(1.06);
+}
+.game-card figcaption{
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  position: static;
+  z-index: 10;
+}
+/* اسم اللعبة تحت الصورة بشكل صحيح */
+.game-title {
+    margin-top: 10px !important;
+    font-size: 18px !important;
+    font-weight: bold !important;
+    color: white !important;
+    display: block !important;
+}
+@media (max-width: 1200px){
+  :root { --card-w: 280px; --card-h: 160px; --gap: 24px; --row-y: 62%; }
+}
+@media (max-width: 880px){
+  .card-row{
+    gap: 18px;
+    padding: 10px;
+    transform: translateY(56%);
+  }
+  :root { --card-w: 220px; --card-h: 130px; --gap: 18px; }
+}
+@media (max-width: 560px){
+  /* في الهواتف نغلف الصف لأسطر متعددة */
+  .card-row{ flex-wrap: wrap; justify-content: center; transform: translateY(52%); gap: 14px; }
+  :root { --card-w: 160px; --card-h: 95px; --gap: 12px; }
+}

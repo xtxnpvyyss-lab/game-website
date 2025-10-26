@@ -1,0 +1,14 @@
+body, html {
+  height: 100%;
+  font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: #0b0b12;
+  background-image: url("fc26wp.jpg");
+    background-size: cover;
+  background-position: center;
+    margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}

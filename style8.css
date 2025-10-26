@@ -1,0 +1,142 @@
+/* Reset بسيط */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+header h1{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;color: cornsilk;
+    text-align: center;
+    color: white;
+    padding: 10px 20px;
+    display: inline-block;
+}
+:root{
+  --card-w: 330px;           /* عرض البطاقة */
+  --card-h: 185px;           /* ارتفاع البطاقة */
+  --gap: 36px;               /* المسافة بين البطاقات */
+  --row-y: 60%;              /* مكان الصف عمودياً (نسبة من الارتفاع) */
+}
+/* الخلفية الكاملة */
+body, html {
+  height: 100%;
+  font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: #0b0b12;
+}
+
+/* Main stage مع الخلفية الكبيرة */
+.stage{
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url("bg\ wallpaper.jpg"); /* ضع هنا اسم ملف الخلفية */
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* طبقة داكنة شفافة لإظهار الأتيام */
+.stage::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(2,6,12,0.45) 0%, rgba(0,0,0,0.65) 100%);
+  pointer-events: none;
+}
+
+/* صف البطاقات */
+.card-row{
+  position: relative;
+  z-index: 2; /* فوق التعتيم */
+  display: flex;
+  gap: var(--gap);
+  align-items: flex-end;
+  transform: translateY(calc(var(--row-y) - 50%));
+  padding: 12px;
+  /* عرض متجاوب: يسمح بتقليص/تغليف */
+  flex-wrap: nowrap;
+}
+
+/* كل بطاقة لعبة */
+.game-card{
+  text-align: center;
+  margin: 15px;
+  display: inline-block;
+  width: var(--card-w);
+  height: var(--card-h);
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.12));
+  box-shadow:
+    0 18px 40px rgba(2,6,23,0.70),   /* ظل كبير */
+    0 6px 18px rgba(0,0,0,0.45);     /* ظل داخلي */
+  transition: transform 300ms cubic-bezier(.2,.9,.3,1), box-shadow 300ms;
+  transform-origin: center bottom;
+  border: 1px solid rgba(255,255,255,0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* الصورة داخل البطاقة */
+.game-card img{
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  object-fit: cover;
+  display: block;
+  position: static;
+  transition: transform 350ms ease;
+}
+.game-card figcaption{
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  position: static;
+  z-index: 10;
+}
+/* تأثير التحويم */
+.game-card:hover{
+  transform: translateY(-14px) scale(1.04);
+  box-shadow:
+    0 30px 60px rgba(2,6,23,0.80),
+    0 10px 30px rgba(0,0,0,0.55);
+  z-index: 3;
+}
+
+/* تأثير الصورة عند التحويم - تكبير خفيف */
+.game-card:hover img{
+  transform: scale(1.06);
+}
+
+/* لمسات إضاءة ناعمة تحت كل بطاقة */
+.game-card::before{
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -18%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 48px;
+  filter: blur(22px);
+  background: radial-gradient(closest-side, rgba(50,140,255,0.12), rgba(12,18,38,0));
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* استجابة الشاشة: أقل حجمًا على الشاشات الصغيرة */
+@media (max-width: 1200px){
+  :root { --card-w: 280px; --card-h: 160px; --gap: 24px; --row-y: 62%; }
+}
+@media (max-width: 880px){
+  .card-row{
+    gap: 18px;
+    padding: 10px;
+    transform: translateY(56%);
+  }
+  :root { --card-w: 220px; --card-h: 130px; --gap: 18px; }
+}
+@media (max-width: 560px){
+  /* في الهواتف نغلف الصف لأسطر متعددة */
+  .card-row{ flex-wrap: wrap; justify-content: center; transform: translateY(52%); gap: 14px; }
+  :root { --card-w: 160px; --card-h: 95px; --gap: 12px; }
+}
